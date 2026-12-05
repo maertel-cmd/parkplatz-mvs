@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f8fafc;
+  --foreground: #1f2937;
+  --primary: #ff5a5f;
+  --primary-dark: #e04a50;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+@layer components {
+  .field {
+    @apply w-full rounded-xl border border-border bg-white px-3 py-2.5 text-base text-foreground outline-none transition focus:border-foreground focus:ring-2 focus:ring-primary/30;
+  }
+  .btn-primary {
+    @apply inline-flex w-full items-center justify-center rounded-xl bg-primary px-4 py-3 font-semibold text-white transition hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center rounded-xl border border-border bg-white px-3 py-2 text-sm font-medium transition hover:bg-slate-50;
+  }
+  .label {
+    @apply mb-1 block text-sm font-medium;
+  }
+  .card {
+    @apply rounded-2xl border border-border bg-white p-5 shadow-sm;
+  }
+}
