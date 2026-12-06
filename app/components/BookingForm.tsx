@@ -200,7 +200,6 @@ export default function BookingForm({
             minLength={2}
             maxLength={40}
             autoComplete="name"
-            placeholder="z. B. Martin"
             value={name}
             onChange={(e) => setName(e.target.value)}
             className="field"
