@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { RESOURCES } from "@/lib/resources";
 import type { Booking, Settings } from "@/lib/types";
 import { formatInstant, zurichDate, zurichTime } from "@/lib/time";
@@ -41,7 +42,19 @@ export default function StatusCards({
         }
 
         return (
-          <article key={r.id} className="card">
+          <article key={r.id} className="card overflow-hidden">
+            {r.image && (
+              <div className="-mx-5 -mt-5 mb-4 h-48 overflow-hidden bg-slate-100">
+                <Image
+                  src={r.image}
+                  alt={`${r.name}: gelbes Toi‑Toi Häuschen`}
+                  width={900}
+                  height={1636}
+                  sizes="(min-width: 640px) 50vw, 100vw"
+                  className="h-full w-full object-cover object-[50%_28%]"
+                />
+              </div>
+            )}
             <div className="flex items-start justify-between">
               <span className="text-4xl" aria-hidden>
                 {r.emoji}
