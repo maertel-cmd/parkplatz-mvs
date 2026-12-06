@@ -22,6 +22,6 @@ export type Settings = {
 
 export const DEFAULT_SETTINGS: Settings = {
   appTitle: "Parkplatz M‑VS",
-  appSubtitle: "Parkplatz für Vertriebsservices & Freunde",
+  appSubtitle: "Parkplatz für Vertriebsservices & Friends",
   blocked: { parkplatz: false, toitoi: false },
 };

@@ -56,7 +56,7 @@ function offsetMs(ts: number): number {
   return asUtc - Math.floor(ts / 1000) * 1000;
 }
 
-/** "2026-12-05" + "08:00" (Zürcher Zeit) -> Date (UTC-Zeitpunkt) */
+/** "2026-12-05" + "08:00" (Luzerner Zeit) -> Date (UTC-Zeitpunkt) */
 export function zurichToUtc(date: string, time: string): Date {
   const [y, m, d] = date.split("-").map(Number);
   const [hh, mm] = time.split(":").map(Number);
@@ -66,13 +66,13 @@ export function zurichToUtc(date: string, time: string): Date {
   return new Date(ts);
 }
 
-/** Datum (YYYY-MM-DD) in Zürcher Zeit */
+/** Datum (YYYY-MM-DD) in Luzerner Zeit */
 export function zurichDate(d: Date | string): string {
   const p = zurichParts(new Date(d));
   return `${p.year}-${pad(p.month)}-${pad(p.day)}`;
 }
 
-/** Uhrzeit (HH:MM) in Zürcher Zeit */
+/** Uhrzeit (HH:MM) in Luzerner Zeit */
 export function zurichTime(d: Date | string): string {
   const p = zurichParts(new Date(d));
   return `${pad(p.hour)}:${pad(p.minute)}`;

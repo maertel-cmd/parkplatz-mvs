@@ -44,7 +44,7 @@ create table if not exists public.settings (
 
 insert into public.settings (key, value) values
   ('app_title',         '"Parkplatz M‑VS"'),
-  ('app_subtitle',      '"Parkplatz für Vertriebsservices & Freunde"'),
+  ('app_subtitle',      '"Parkplatz für Vertriebsservices & Friends"'),
   ('blocked_parkplatz', 'false'),
   ('blocked_toitoi',    'false')
 on conflict (key) do nothing;

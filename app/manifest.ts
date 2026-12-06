@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Parkplatz M‑VS",
     short_name: "Parkplatz M‑VS",
-    description: "Parkplatz für Vertriebsservices & Freunde",
+    description: "Parkplatz für Vertriebsservices & Friends",
     start_url: "/",
     display: "standalone",
     background_color: "#F8FAFC",

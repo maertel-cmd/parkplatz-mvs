@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     default: "Parkplatz M‑VS",
     template: "%s · Parkplatz M‑VS",
   },
-  description: "Parkplatz für Vertriebsservices & Freunde",
+  description: "Parkplatz für Vertriebsservices & Friends",
   applicationName: "Parkplatz M‑VS",
   robots: { index: false, follow: false },
   appleWebApp: {

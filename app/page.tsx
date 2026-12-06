@@ -62,21 +62,28 @@ export default async function Home({ searchParams }: Props) {
   return (
     <main className="min-h-dvh">
       <header className="border-b border-border bg-surface">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-lg font-bold text-white">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary text-lg font-bold text-white">
               P
             </div>
-            <div className="leading-tight">
-              <h1 className="text-lg font-bold">{settings.appTitle}</h1>
-              <p className="text-sm text-muted">{settings.appSubtitle}</p>
+            <div className="min-w-0 leading-tight">
+              <h1 className="text-base font-bold sm:text-lg">
+                {DEFAULT_SETTINGS.appTitle}
+              </h1>
+              <p className="text-xs text-muted sm:text-sm">
+                {DEFAULT_SETTINGS.appSubtitle}
+              </p>
             </div>
           </div>
           <a
             href="#reservieren"
-            className="inline-flex items-center rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-primary-dark lg:hidden"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary py-1.5 pl-2.5 pr-3.5 text-white shadow-sm transition hover:bg-primary-dark lg:hidden"
           >
-            + Reservieren
+            <span className="text-2xl font-light leading-none" aria-hidden>
+              +
+            </span>
+            <span className="text-xs font-semibold">Reservieren</span>
           </a>
         </div>
       </header>
@@ -155,7 +162,7 @@ export default async function Home({ searchParams }: Props) {
         </div>
 
         <footer className="pb-8 text-center text-xs text-muted">
-          Parkplatz M‑VS · alle Zeiten in Zürcher Zeit
+          Parkplatz M‑VS · alle Zeiten in Luzerner Zeit
         </footer>
       </div>
     </main>
