@@ -21,7 +21,7 @@ export default function DeleteBooking({
       </summary>
       <form
         action={formAction}
-        className="mt-2 space-y-2 rounded-xl bg-slate-50 p-3"
+        className="mt-2 space-y-2 rounded-xl bg-subtle p-3"
       >
         <input type="hidden" name="id" value={id} />
         <input
@@ -42,7 +42,7 @@ export default function DeleteBooking({
         )}
         {state.message && (
           <p
-            className={`text-sm ${state.ok ? "text-emerald-700" : "text-red-700"}`}
+            className={`text-sm ${state.ok ? "text-emerald-700 dark:text-emerald-300" : "text-red-700 dark:text-red-300"}`}
           >
             {state.message}
           </p>

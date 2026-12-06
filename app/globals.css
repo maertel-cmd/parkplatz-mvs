@@ -1,12 +1,28 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: light dark;
   --background: #f8fafc;
   --foreground: #1f2937;
   --primary: #ff5a5f;
   --primary-dark: #e04a50;
   --muted: #6b7280;
   --border: #e5e7eb;
+  --surface: #ffffff;
+  --subtle: #f8fafc;
+  --subtle2: #f1f5f9;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0f1115;
+    --foreground: #f3f4f6;
+    --muted: #9ca3af;
+    --border: #2b2f38;
+    --surface: #181b21;
+    --subtle: #1f232a;
+    --subtle2: #272b33;
+  }
 }
 
 @theme inline {
@@ -16,6 +32,9 @@
   --color-primary-dark: var(--primary-dark);
   --color-muted: var(--muted);
   --color-border: var(--border);
+  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
+  --color-subtle2: var(--subtle2);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -31,18 +50,18 @@ body {
 
 @layer components {
   .field {
-    @apply w-full rounded-xl border border-border bg-white px-3 py-2.5 text-base text-foreground outline-none transition focus:border-foreground focus:ring-2 focus:ring-primary/30;
+    @apply w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-base text-foreground outline-none transition focus:border-foreground focus:ring-2 focus:ring-primary/30;
   }
   .btn-primary {
     @apply inline-flex w-full items-center justify-center rounded-xl bg-primary px-4 py-3 font-semibold text-white transition hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-60;
   }
   .btn-ghost {
-    @apply inline-flex items-center justify-center rounded-xl border border-border bg-white px-3 py-2 text-sm font-medium transition hover:bg-slate-50;
+    @apply inline-flex items-center justify-center rounded-xl border border-border bg-surface px-3 py-2 text-sm font-medium transition hover:bg-subtle;
   }
   .label {
     @apply mb-1 block text-sm font-medium;
   }
   .card {
-    @apply rounded-2xl border border-border bg-white p-5 shadow-sm;
+    @apply rounded-2xl border border-border bg-surface p-5 shadow-sm;
   }
 }

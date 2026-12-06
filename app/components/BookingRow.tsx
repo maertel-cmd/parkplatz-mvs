@@ -22,7 +22,7 @@ export default function BookingRow({
 }) {
   const r = getResource(booking.resource);
   return (
-    <li className="rounded-2xl border border-border bg-white p-3">
+    <li className="rounded-2xl border border-border bg-surface p-3">
       <div className="flex items-start gap-3">
         <span className="text-2xl" aria-hidden>
           {r.emoji}
@@ -31,7 +31,7 @@ export default function BookingRow({
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-semibold">{r.name}</span>
             {booking.series_id && (
-              <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs text-muted">
+              <span className="rounded-full bg-subtle2 px-2 py-0.5 text-xs text-muted">
                 🔁 Serie
               </span>
             )}

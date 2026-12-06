@@ -56,8 +56,8 @@ export default function BookingForm({
                 key={r.id}
                 className={`relative cursor-pointer rounded-2xl border-2 p-3 text-center transition ${
                   resource === r.id
-                    ? "border-foreground bg-slate-50"
-                    : "border-border hover:border-slate-300"
+                    ? "border-foreground bg-subtle"
+                    : "border-border hover:border-muted"
                 } ${isBlocked ? "cursor-not-allowed opacity-50" : ""}`}
               >
                 <input
@@ -230,8 +230,8 @@ export default function BookingForm({
           aria-live="polite"
           className={`rounded-xl px-3 py-2 text-sm ${
             state.ok
-              ? "bg-emerald-50 text-emerald-800"
-              : "bg-red-50 text-red-700"
+              ? "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200"
+              : "bg-red-50 dark:bg-red-950/50 text-red-700 dark:text-red-300"
           }`}
         >
           {state.ok ? "✅ " : "⚠️ "}

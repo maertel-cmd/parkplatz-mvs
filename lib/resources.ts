@@ -7,7 +7,7 @@ export const RESOURCES = [
     image: null,
     freeText: "Frei",
     busyText: "Belegt",
-    chip: "bg-rose-50 text-rose-700 border-rose-200",
+    chip: "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/60 dark:text-rose-200 dark:border-rose-900",
     dotColor: "bg-primary",
   },
   {
@@ -18,7 +18,7 @@ export const RESOURCES = [
     image: "/toitoi.jpg",
     freeText: "Der Thron ist frei",
     busyText: "Besetzt, bitte klopfen",
-    chip: "bg-teal-50 text-teal-800 border-teal-200",
+    chip: "bg-teal-50 text-teal-800 border-teal-200 dark:bg-teal-950/60 dark:text-teal-200 dark:border-teal-900",
     dotColor: "bg-teal-500",
   },
 ] as const;

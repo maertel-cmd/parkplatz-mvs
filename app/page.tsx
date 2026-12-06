@@ -61,7 +61,7 @@ export default async function Home({ searchParams }: Props) {
 
   return (
     <main className="min-h-dvh">
-      <header className="border-b border-border bg-white">
+      <header className="border-b border-border bg-surface">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-lg font-bold text-white">
@@ -72,7 +72,10 @@ export default async function Home({ searchParams }: Props) {
               <p className="text-sm text-muted">{settings.appSubtitle}</p>
             </div>
           </div>
-          <a href="#reservieren" className="btn-ghost lg:hidden">
+          <a
+            href="#reservieren"
+            className="inline-flex items-center rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-primary-dark lg:hidden"
+          >
             + Reservieren
           </a>
         </div>
@@ -80,7 +83,7 @@ export default async function Home({ searchParams }: Props) {
 
       <div className="mx-auto max-w-6xl space-y-8 px-4 py-6">
         {error && (
-          <div className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+          <div className="rounded-2xl border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/50 p-4 text-sm text-red-800 dark:text-red-200">
             <strong>Die Datenbank ist nicht erreichbar.</strong>
             <br />
             {error}

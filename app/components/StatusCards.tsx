@@ -48,7 +48,7 @@ export default function StatusCards({
               <span className="text-4xl" aria-hidden>
                 {r.emoji}
               </span>
-              <span className="flex items-center gap-2 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold">
+              <span className="flex items-center gap-2 rounded-full bg-subtle2 px-3 py-1 text-xs font-semibold">
                 <span className={`h-2 w-2 rounded-full ${dot}`} />
                 {label}
               </span>

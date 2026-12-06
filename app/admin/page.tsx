@@ -75,7 +75,7 @@ export default async function AdminPage() {
 
   return (
     <main className="min-h-dvh">
-      <header className="border-b border-border bg-white">
+      <header className="border-b border-border bg-surface">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-4">
           <div>
             <h1 className="text-lg font-bold">Admin-Dashboard</h1>
@@ -93,7 +93,7 @@ export default async function AdminPage() {
 
       <div className="mx-auto max-w-5xl space-y-8 px-4 py-6">
         {error && (
-          <div className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+          <div className="rounded-2xl border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/50 p-4 text-sm text-red-800 dark:text-red-200">
             {error}
           </div>
         )}
@@ -126,7 +126,7 @@ export default async function AdminPage() {
                       {count} Reservationen · {fmtHours(hours)}
                     </span>
                   </div>
-                  <div className="h-2 rounded-full bg-slate-100">
+                  <div className="h-2 rounded-full bg-subtle2">
                     <div
                       className={`h-2 rounded-full ${r.dotColor}`}
                       style={{ width: `${(hours / maxHours) * 100}%` }}
@@ -153,7 +153,7 @@ export default async function AdminPage() {
                         {u.count} · {fmtHours(u.hours)}
                       </span>
                     </div>
-                    <div className="h-2 rounded-full bg-slate-100">
+                    <div className="h-2 rounded-full bg-subtle2">
                       <div
                         className="h-2 rounded-full bg-foreground"
                         style={{ width: `${(u.count / maxCount) * 100}%` }}
@@ -198,13 +198,13 @@ export default async function AdminPage() {
                 return (
                   <li
                     key={b.id}
-                    className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-white p-3"
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-surface p-3"
                   >
                     <div className="min-w-0">
                       <div className="font-semibold">
                         {r.emoji} {r.name}
                         {b.series_id && (
-                          <span className="ml-2 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-normal text-muted">
+                          <span className="ml-2 rounded-full bg-subtle2 px-2 py-0.5 text-xs font-normal text-muted">
                             🔁 Serie
                           </span>
                         )}
@@ -215,7 +215,7 @@ export default async function AdminPage() {
                     <div className="flex gap-2">
                       <form action={adminDeleteAction}>
                         <input type="hidden" name="id" value={b.id} />
-                        <button type="submit" className="btn-ghost text-red-700">
+                        <button type="submit" className="btn-ghost text-red-700 dark:text-red-300">
                           Löschen
                         </button>
                       </form>
@@ -225,7 +225,7 @@ export default async function AdminPage() {
                           <input type="hidden" name="series" value="1" />
                           <button
                             type="submit"
-                            className="btn-ghost text-red-700"
+                            className="btn-ghost text-red-700 dark:text-red-300"
                           >
                             Serie ab hier
                           </button>

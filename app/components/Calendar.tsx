@@ -104,8 +104,8 @@ export default function Calendar({
               scroll
               className={`flex min-h-14 flex-col rounded-xl border p-1 transition hover:border-foreground sm:min-h-24 sm:p-1.5 ${
                 isSelected
-                  ? "border-foreground bg-slate-50 ring-1 ring-foreground"
-                  : "border-border bg-white"
+                  ? "border-foreground bg-subtle ring-1 ring-foreground"
+                  : "border-border bg-surface"
               }`}
             >
               <span
