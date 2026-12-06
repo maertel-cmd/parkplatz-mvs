@@ -70,3 +70,13 @@ create index if not exists pin_attempts_lookup_idx
 alter table public.bookings     enable row level security;
 alter table public.settings     enable row level security;
 alter table public.pin_attempts enable row level security;
+
+-- ------------------------------------------------------------
+-- Rechte für den serverseitigen Zugriff (service_role).
+-- Neuere Supabase-Projekte vergeben diese Rechte nicht mehr automatisch.
+-- ------------------------------------------------------------
+grant usage on schema public to service_role;
+grant all on all tables in schema public to service_role;
+grant all on all sequences in schema public to service_role;
+alter default privileges in schema public grant all on tables to service_role;
+alter default privileges in schema public grant all on sequences to service_role;
