@@ -24,27 +24,16 @@ export default function DeleteBooking({
         className="mt-2 space-y-2 rounded-xl bg-slate-50 p-3"
       >
         <input type="hidden" name="id" value={id} />
-        <div className="grid grid-cols-2 gap-2">
-          <input
-            name="name"
-            type="text"
-            required
-            placeholder="Dein Name"
-            autoComplete="name"
-            className="field"
-            aria-label="Name"
-          />
-          <input
-            name="pin"
-            type="password"
-            inputMode="numeric"
-            required
-            placeholder="PIN"
-            autoComplete="off"
-            className="field"
-            aria-label="PIN"
-          />
-        </div>
+        <input
+          name="pin"
+          type="password"
+          inputMode="numeric"
+          required
+          placeholder="PIN"
+          autoComplete="off"
+          className="field"
+          aria-label="PIN"
+        />
         {hasSeries && (
           <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" name="series" />

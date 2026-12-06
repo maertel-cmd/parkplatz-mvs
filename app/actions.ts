@@ -37,10 +37,6 @@ function text(fd: FormData, key: string): string {
   return typeof v === "string" ? v.trim() : "";
 }
 
-function normName(name: string): string {
-  return name.replace(/\s+/g, " ").trim().toLowerCase();
-}
-
 function errMsg(e: unknown): string {
   return e instanceof Error ? e.message : "Unbekannter Fehler";
 }
@@ -197,7 +193,7 @@ export async function createBookingAction(
 }
 
 // ======================================================================
-// Eigene Reservation löschen (Name + PIN)
+// Reservation löschen (PIN genügt)
 // ======================================================================
 export async function deleteBookingAction(
   _prev: ActionState,
@@ -205,10 +201,7 @@ export async function deleteBookingAction(
 ): Promise<ActionState> {
   try {
     const id = text(fd, "id");
-    const name = text(fd, "name");
-    if (!id || name.length < 2) {
-      return fail("Bitte gib deinen Namen und den PIN ein.");
-    }
+    if (!id) return fail("Reservation nicht gefunden.");
 
     const pinError = await checkPinWithLimit(text(fd, "pin"));
     if (pinError) return fail(pinError);
@@ -220,10 +213,6 @@ export async function deleteBookingAction(
       .maybeSingle();
     if (error) return fail(`Fehler: ${error.message}`);
     if (!booking) return fail("Diese Reservation existiert nicht mehr.");
-
-    if (normName(booking.name) !== normName(name)) {
-      return fail("Der Name stimmt nicht mit der Reservation überein.");
-    }
 
     const wholeSeries = text(fd, "series") === "on" && booking.series_id;
     const query = db().from("bookings").delete();

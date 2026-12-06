@@ -33,7 +33,8 @@ export default function StatusCards({
         } else if (current) {
           dot = "bg-primary";
           label = r.busyText;
-          const sameDay = zurichDate(current.end_at) === zurichDate(new Date(now));
+          const sameDay =
+            zurichDate(current.end_at) === zurichDate(new Date(now));
           detail = `${current.name} bis ${
             sameDay
               ? zurichTime(current.end_at)
@@ -41,21 +42,9 @@ export default function StatusCards({
           }`;
         }
 
-        return (
-          <article key={r.id} className="card overflow-hidden">
-            {r.image && (
-              <div className="-mx-5 -mt-5 mb-4 h-48 overflow-hidden bg-slate-100">
-                <Image
-                  src={r.image}
-                  alt={`${r.name}: gelbes Toi‑Toi Häuschen`}
-                  width={900}
-                  height={1636}
-                  sizes="(min-width: 640px) 50vw, 100vw"
-                  className="h-full w-full object-cover object-[50%_28%]"
-                />
-              </div>
-            )}
-            <div className="flex items-start justify-between">
+        const content = (
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-start justify-between gap-2">
               <span className="text-4xl" aria-hidden>
                 {r.emoji}
               </span>
@@ -67,6 +56,27 @@ export default function StatusCards({
             <h3 className="mt-3 text-lg font-bold">{r.name}</h3>
             <p className="text-sm text-muted">{r.tagline}</p>
             <p className="mt-3 text-sm">{detail}</p>
+          </div>
+        );
+
+        return (
+          <article key={r.id} className="card">
+            {r.image ? (
+              <div className="flex gap-4">
+                {/* Ganzes Foto, ohne Ausschnitt */}
+                <Image
+                  src={r.image}
+                  alt={`${r.name}: gelbes Toi‑Toi Häuschen`}
+                  width={900}
+                  height={1636}
+                  sizes="140px"
+                  className="h-auto w-28 shrink-0 self-start rounded-xl sm:w-32"
+                />
+                {content}
+              </div>
+            ) : (
+              content
+            )}
           </article>
         );
       })}
