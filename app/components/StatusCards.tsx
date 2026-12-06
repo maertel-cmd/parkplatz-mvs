@@ -32,7 +32,7 @@ export default function StatusCards({
         } else if (current) {
           dot = "bg-primary";
           label = r.busyText;
-          const sameDay = zurichDate(current.end_at) === zurichDate(now);
+          const sameDay = zurichDate(current.end_at) === zurichDate(new Date(now));
           detail = `${current.name} bis ${
             sameDay
               ? zurichTime(current.end_at)
