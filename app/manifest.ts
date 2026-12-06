@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Parkplatz M‑VS",
-    short_name: "M‑VS",
+    short_name: "Parkplatz M‑VS",
     description: "Parkplatz für Vertriebsservices & Freunde",
     start_url: "/",
     display: "standalone",
