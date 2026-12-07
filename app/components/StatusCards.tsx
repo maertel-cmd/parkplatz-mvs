@@ -66,7 +66,7 @@ export default function StatusCards({
                 {/* Ganzes Foto, ohne Ausschnitt */}
                 <Image
                   src={r.image}
-                  alt={`${r.name}: gelbes Toi‑Toi Häuschen`}
+                  alt={r.imageAlt}
                   width={900}
                   height={1636}
                   sizes="140px"
